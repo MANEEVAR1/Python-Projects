@@ -1,3 +1,5 @@
+from unittest import skip
+
 import db_connections
 print("####### Welcome to Cybex Control Room #######")
 print()
@@ -39,6 +41,9 @@ while True:
         print("Press 5 to exit Cybex Systems")
 
         operation = int(input("Enter Operation to Perform: "))
+        while operation not in (1, 2, 3, 4, 5):
+            print("Invalid Operation. Please select 1-5")
+            operation = int(input("Enter Operation to Perform: "))
 
         match operation:
                 case 1:
@@ -117,8 +122,5 @@ while True:
                 case 5:
                     db_connections.closeConnection()
                     print("Exiting Cybex Systems....\nGoodbye Chief!")
-                    break
-                case _:
-                    print("Invalid Operation. Please select 1-5")
                     break
         break
